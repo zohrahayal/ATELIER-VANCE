@@ -55,6 +55,38 @@
     </div>
   </div>
 
+  <!-- Product Detail Modal -->
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="close-detail" id="closeDetail" aria-label="Close product details">&times;</button>
+    <div class="detail-grid">
+      <div class="detail-img-wrap">
+        <img id="detailImage" src="" alt="">
+      </div>
+      <div class="detail-content">
+        <span class="detail-category" id="detailCategory"></span>
+        <h2 id="detailTitle"></h2>
+        <p class="detail-price" id="detailPrice"></p>
+        <p class="detail-description" id="detailDescription"></p>
+        <div class="detail-specs">
+          <div>
+            <span>Material</span>
+            <strong id="detailMaterial"></strong>
+          </div>
+          <div>
+            <span>Dimensions</span>
+            <strong id="detailDimensions"></strong>
+          </div>
+          <div>
+            <span>Lead Time</span>
+            <strong id="detailLeadTime"></strong>
+          </div>
+        </div>
+        <button class="btn-primary full-width" id="detailAddBtn">Add to Acquisition Bag</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Slide-out Shopping Cart Drawer -->
   <div class="cart-backdrop" id="cartBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer">
@@ -70,7 +102,7 @@
     <div class="cart-footer">
       <div class="cart-subtotal">
         <span>Subtotal</span>
-        <span id="cartTotal">$0</span>
+        <span id="cartTotal">0 MAD</span>
       </div>
       <p class="shipping-note">Complimentary white-glove delivery on all orders.</p>
       <button class="btn-primary full-width" id="checkoutBtn">Proceed to Acquisition</button>
@@ -84,7 +116,7 @@
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content reveal">
-      <p class="eyebrow">ZÜRICH — KYOTO — NEW YORK</p>
+      <p class="eyebrow">CASABLANCA — ZÜRICH — KYOTO</p>
       <h1>Silence sculpted in stone, light, and shadow.</h1>
       <div class="hero-cta">
         <a href="#projects" class="btn-outline-light">Explore Works</a>
@@ -138,7 +170,7 @@
             <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Casa Monolith">
           </div>
           <div class="project-meta">
-            <span>2025 — Mallorca, Spain</span>
+            <span>2025 — Casablanca, Morocco</span>
             <h3>Casa Monolith</h3>
           </div>
         </article>
@@ -155,11 +187,11 @@
 
         <article class="project-card reveal">
           <div class="project-img-wrap">
-            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" alt="Tribeca Loft">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" alt="Atlas Courtyard Villa">
           </div>
           <div class="project-meta">
-            <span>2025 — New York, USA</span>
-            <h3>Mercer Street Penthouse</h3>
+            <span>2025 — Marrakech, Morocco</span>
+            <h3>Atlas Courtyard Villa</h3>
           </div>
         </article>
 
@@ -209,14 +241,14 @@
       
       <div class="footer-col">
         <h4>Studios</h4>
+        <p>Boulevard d'Anfa 118, Casablanca</p>
         <p>Bahnhofstrasse 42, Zürich</p>
-        <p>458 Broome St, New York</p>
       </div>
 
       <div class="footer-col">
         <h4>Inquiries</h4>
         <p>studio@ateliervance.com</p>
-        <p>+41 44 580 29 10</p>
+        <p>+212 522 48 92 10</p>
       </div>
     </div>
     <div class="container footer-bottom">

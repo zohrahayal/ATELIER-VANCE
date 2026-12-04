@@ -398,6 +398,7 @@ h3 {
 .filter-bar {
   display: flex;
   gap: 1.8rem;
+  flex-wrap: wrap;
 }
 
 .filter-btn {
@@ -443,42 +444,60 @@ h3 {
   transform: scale(1.05);
 }
 
-.add-to-cart-overlay {
+.product-actions-overlay {
   position: absolute;
   bottom: 1rem;
   left: 1rem;
   right: 1rem;
-  background: rgba(247, 245, 240, 0.95);
-  color: var(--text-primary);
-  padding: 0.85rem;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
   opacity: 0;
   transform: translateY(10px);
   transition: all 0.35s var(--transition);
 }
 
-.product-card:hover .add-to-cart-overlay {
+.product-card:hover .product-actions-overlay {
   opacity: 1;
   transform: translateY(0);
 }
 
-.add-to-cart-overlay:hover {
+.overlay-btn {
+  background: rgba(247, 245, 240, 0.96);
+  color: var(--text-primary);
+  padding: 0.8rem 0.6rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.overlay-btn:hover,
+.overlay-btn.primary {
   background: var(--text-primary);
   color: #FFFFFF;
+}
+
+.overlay-btn.primary:hover {
+  background: var(--accent);
 }
 
 .product-info {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 1rem;
 }
 
 .product-title {
   font-family: var(--font-serif);
   font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.product-title:hover {
+  color: var(--accent);
 }
 
 .product-material {
@@ -490,6 +509,119 @@ h3 {
 .product-price {
   font-size: 0.95rem;
   font-weight: 400;
+  white-space: nowrap;
+}
+
+/* =========================================
+   PRODUCT DETAIL MODAL
+========================================= */
+.detail-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 19, 0.55);
+  z-index: 1080;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.detail-backdrop.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.detail-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%) scale(0.98);
+  width: 92%;
+  max-width: 920px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  z-index: 1120;
+  padding: 2.2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s var(--transition);
+}
+
+.detail-modal.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.close-detail {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.detail-img-wrap {
+  aspect-ratio: 3 / 4;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.detail-category {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.detail-price {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  margin: 0.8rem 0 1.2rem;
+}
+
+.detail-description {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+}
+
+.detail-specs {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 0;
+  margin-bottom: 1.8rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.detail-specs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.detail-specs span {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+}
+
+.detail-specs strong {
+  font-weight: 400;
+  text-align: right;
 }
 
 /* =========================================
@@ -827,9 +959,10 @@ h3 {
 @media (max-width: 992px) {
   .grid-2,
   .projects-grid,
-  .footer-grid {
+  .footer-grid,
+  .detail-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.5rem;
   }
 
   .project-card:nth-child(even) {
@@ -869,7 +1002,7 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .add-to-cart-overlay {
+  .product-actions-overlay {
     opacity: 1;
     transform: translateY(0);
   }
