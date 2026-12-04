@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER VANCE | Architecture & Bespoke Objects</title>
+  <!-- Luxury Typography: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">ATELIER VANCE</a>
+      
+      <nav class="nav-links" id="navLinks">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#projects">Architecture</a>
+        <a href="#shop">Objects</a>
+        <a href="#contact">Inquire</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="cart-btn" id="cartToggle" aria-label="Shopping Bag">
+          <span>Bag</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <button class="close-search" id="closeSearch">&times;</button>
+      <p class="search-label">SEARCH ARCHITECTURE & CURATED OBJECTS</p>
+      <input type="text" id="searchInput" placeholder="Type to search (e.g., Travertine, Villa, Lamp)..." autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Acquisition Bag</h3>
+      <button class="close-cart" id="closeCart">&times;</button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <p class="shipping-note">Complimentary white-glove delivery on all orders.</p>
+      <button class="btn-primary full-width" id="checkoutBtn">Proceed to Acquisition</button>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85" alt="Minimalist Concrete Architecture">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content reveal">
+      <p class="eyebrow">ZÜRICH — KYOTO — NEW YORK</p>
+      <h1>Silence sculpted in stone, light, and shadow.</h1>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-outline-light">Explore Works</a>
+        <a href="#shop" class="btn-link-light">Shop Objects &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section id="philosophy" class="section philosophy">
+    <div class="container grid-2">
+      <div class="reveal">
+        <span class="section-tag">01 / PHILOSOPHY</span>
+        <h2>Honest materials that age with quiet dignity.</h2>
+      </div>
+      <div class="reveal delay-1">
+        <p class="lead-text">
+          We strip away the superfluous to reveal the essential poetry of space. Every residence and bespoke furniture piece is conceived as a sanctuary—balancing raw architectural mass with warm, tactile interiors.
+        </p>
+        <div class="stats-row">
+          <div>
+            <span class="stat-num">14</span>
+            <span class="stat-label">Years of Practice</span>
+          </div>
+          <div>
+            <span class="stat-num">42</span>
+            <span class="stat-label">Global Commissions</span>
+          </div>
+          <div>
+            <span class="stat-num">09</span>
+            <span class="stat-label">Design Awards</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Architecture Projects -->
+  <section id="projects" class="section projects bg-stone">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-tag">02 / SELECTED WORKS</span>
+          <h2>Architectural Commissions</h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Casa Monolith">
+          </div>
+          <div class="project-meta">
+            <span>2025 — Mallorca, Spain</span>
+            <h3>Casa Monolith</h3>
+          </div>
+        </article>
+
+        <article class="project-card reveal delay-1">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80" alt="Kyoto Timber Pavilion">
+          </div>
+          <div class="project-meta">
+            <span>2024 — Kyoto, Japan</span>
+            <h3>Katsura Timber Pavilion</h3>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" alt="Tribeca Loft">
+          </div>
+          <div class="project-meta">
+            <span>2025 — New York, USA</span>
+            <h3>Mercer Street Penthouse</h3>
+          </div>
+        </article>
+
+        <article class="project-card reveal delay-1">
+          <div class="project-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" alt="Alpine Sanctuary">
+          </div>
+          <div class="project-meta">
+            <span>2023 — Vals, Switzerland</span>
+            <h3>Thermal Stone Residence</h3>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Objects / E-Commerce Shop -->
+  <section id="shop" class="section shop">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="section-tag">03 / ATELIER EDITIONS</span>
+          <h2>Bespoke Furniture & Objects</h2>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="seating">Seating</button>
+          <button class="filter-btn" data-category="lighting">Lighting</button>
+          <button class="filter-btn" data-category="tables">Tables & Stone</button>
+        </div>
+      </div>
+
+      <!-- Product Grid Populated via JS -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="brand-logo light">ATELIER VANCE</a>
+        <p>Architecture, interior spatial design, and limited-edition sculptural objects crafted to endure generations.</p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Studios</h4>
+        <p>Bahnhofstrasse 42, Zürich</p>
+        <p>458 Broome St, New York</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Inquiries</h4>
+        <p>studio@ateliervance.com</p>
+        <p>+41 44 580 29 10</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Atelier Vance. All rights reserved.</p>
+      <p>Instagram &nbsp;/&nbsp; Architectural Digest &nbsp;/&nbsp; Pin-Up</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Added to acquisition bag</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
